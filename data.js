@@ -14,7 +14,7 @@ const semesters = {
     ],
     3: [
         { code: "EIE100", name: "Programación", prereq: [], credits: 4 },
-        { code: "EIE253", name: "Tecno Mecanica de Materiales", prereq: ["QUI1140"], credits: 2 },
+        { code: "EIE253", name: "Tecno Mecanica de Materiales", prereq: ["QUI1140"], credits: 3 },
         { code: "FIS1141", name: "Fisica General: Ondas y Termodinamica", prereq: ["FIS1001"], credits: 3 },
         { code: "MAT1003", name: "Cálculo en Varias Variables", prereq: ["MAT1002"], credits: 4 },
         { code: "MAT1005", name: "Ecuaciones Diferenciales", prereq: ["MAT1004"], credits: 4 },
@@ -33,7 +33,7 @@ const semesters = {
         { code: "EIE315", name: "Control Automatico", prereq: ["EIE275"], credits: 4 },
         { code: "EIE318", name: "Campos y Ondas Electromagneticas", prereq: ["EIE267"], credits: 4 },
         { code: "EIE326", name: "Teoría de Circuitos 2", prereq: ["EIE274", "EIE280"], credits: 4 },
-        { code: "ICM347", name: "Termofluidos", prereq: ["EIE253"], credits: 4 },
+        { code: "ICM347", name: "Termofluidos", prereq: ["EIE253"], credits: 3 },
         { code: "ING9001", name: "Inglés 1", prereq: [], credits: 2 }
     ],
     6: [
@@ -55,7 +55,7 @@ const semesters = {
     8: [
         { code: "EIE502", name: "Accionamiento de Maquinas", prereq: ["EIE430"], credits: 4 },
         { code: "EIE504", name: "Protecciones de Sistemas Electricos", prereq: ["EIE450"], credits: 4 },
-        { code: "EIE509", name: "Laboratorio Electrico", prereq: ["EIE432"], credits: 2 },
+        { code: "EIE509", name: "Laboratorio Electrico", prereq: ["EIE432"], credits: 4 },
         { code: "EII509", name: "Gestión y Administración", prereq: ["EIE400", "EIE346", "EIE374", "EIE313", "ING9002"], credits: 4 },
         { code: "ING9004", name: "Inglés 4", prereq: ["ING9003"], credits: 2 },
         { code: "FOFU3", name: "Formacion Fundamental 3", prereq: [], credits: 2 }
