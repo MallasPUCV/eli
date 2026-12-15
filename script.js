@@ -686,6 +686,43 @@ document.addEventListener("DOMContentLoaded", () => {
             title.textContent =
                 `S${sem}`;
 
+            title.classList.add("semester-title");
+
+            // ===== CLICK EN EL TITULO: APROBAR / DESAPROBAR SEMESTRE =====
+            title.addEventListener("click", () => {
+                const courses = semesters[sem];
+
+                // Ramos desbloqueados del semestre que aún no están aprobados.
+                const availableCourses = courses.filter(course =>
+                    isUnlocked(course) &&
+                    !getActiveApproved().includes(course.code)
+                );
+
+                if (availableCourses.length > 0) {
+                    // Aprobar todos los desbloqueados (los bloqueados no se tocan).
+                    availableCourses.forEach(course => {
+                        const currentApproved = getActiveApproved();
+                        if (!currentApproved.includes(course.code)) {
+                            currentApproved.push(course.code);
+                        }
+                    });
+                } else {
+                    // Si no queda ninguno, desmarcar el semestre (con cascada).
+                    courses.forEach(course => {
+                        if (getActiveApproved().includes(course.code)) {
+                            removeWithDependents(course.code);
+                        }
+                    });
+                }
+
+                // En modo edición nunca se guarda.
+                if (!editMode) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(approved));
+                }
+
+                render();
+            });
+
             semDiv.appendChild(title);
 
             semesters[sem].forEach(course => {
@@ -815,48 +852,43 @@ document.addEventListener("DOMContentLoaded", () => {
                     );
                 }
 
-                // ===== CLICK PARA APROBAR =====
+                // ===== CLICK PARA APROBAR / DESAPROBAR =====
+                // Funciona en todos los ramos, incluso los bloqueados.
 
-                if (
-                    unlocked ||
-                    isCourseApproved
-                ) {
+                div.addEventListener(
+                    "click",
+                    () => {
 
-                    div.addEventListener(
-                        "click",
-                        () => {
+                        if (
+                            getActiveApproved().includes(
+                                course.code
+                            )
+                        ) {
 
-                            if (
-                                getActiveApproved().includes(
-                                    course.code
-                                )
-                            ) {
+                            removeWithDependents(
+                                course.code
+                            );
 
-                                removeWithDependents(
-                                    course.code
-                                );
+                        } else {
 
-                            } else {
-
-                                getActiveApproved().push(
-                                    course.code
-                                );
-                            }
-
-                            // En modo edición nunca se guarda.
-                            if (!editMode) {
-                                localStorage.setItem(
-                                    STORAGE_KEY,
-                                    JSON.stringify(
-                                        approved
-                                    )
-                                );
-                            }
-
-                            render();
+                            getActiveApproved().push(
+                                course.code
+                            );
                         }
-                    );
-                }
+
+                        // En modo edición nunca se guarda.
+                        if (!editMode) {
+                            localStorage.setItem(
+                                STORAGE_KEY,
+                                JSON.stringify(
+                                    approved
+                                )
+                            );
+                        }
+
+                        render();
+                    }
+                );
 
                 semDiv.appendChild(div);
             });
