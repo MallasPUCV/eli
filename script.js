@@ -692,22 +692,20 @@ document.addEventListener("DOMContentLoaded", () => {
             title.addEventListener("click", () => {
                 const courses = semesters[sem];
 
-                // Ramos desbloqueados del semestre que aún no están aprobados.
-                const availableCourses = courses.filter(course =>
-                    isUnlocked(course) &&
+                // Ramos del semestre que aún no están aprobados
+                // (estén desbloqueados o no).
+                const pendingCourses = courses.filter(course =>
                     !getActiveApproved().includes(course.code)
                 );
 
-                if (availableCourses.length > 0) {
-                    // Aprobar todos los desbloqueados (los bloqueados no se tocan).
-                    availableCourses.forEach(course => {
-                        const currentApproved = getActiveApproved();
-                        if (!currentApproved.includes(course.code)) {
-                            currentApproved.push(course.code);
-                        }
+                if (pendingCourses.length > 0) {
+                    // Aprobar el semestre completo, incluso los ramos bloqueados.
+                    const currentApproved = getActiveApproved();
+                    pendingCourses.forEach(course => {
+                        currentApproved.push(course.code);
                     });
                 } else {
-                    // Si no queda ninguno, desmarcar el semestre (con cascada).
+                    // Si ya están todos aprobados, desmarcar el semestre (con cascada).
                     courses.forEach(course => {
                         if (getActiveApproved().includes(course.code)) {
                             removeWithDependents(course.code);
